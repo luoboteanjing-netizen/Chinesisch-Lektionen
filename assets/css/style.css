@@ -585,7 +585,15 @@ header h1{margin:0 0 2px 0;font-size:26px;line-height:1.1}
 
 @media(max-width:480px){ .ratebar .btn{padding:12px 10px; font-size:12px} }
 @media(max-width:460px){ header h1{font-size:20px} .subtitle{font-size:12px} }
-@media(max-width:900px){.grid-2{grid-template-columns:1fr}}
+@media(max-width:900px){
+  .grid-2{grid-template-columns:1fr}
+  main.container{
+    margin-bottom:0;
+  }
+  #learnSection{
+    margin-bottom:0;
+  }
+}
 /* NEUE REGELN: Anpassung der Schriftgröße für ZH Tempo (Rate) und ZH Tonhöhe (Pitch) */
 #rateZhRange, #pitchZhRange {
  font-size: 16px; /* Größere Schrift für die Slider selbst (falls sie Labels haben) */
@@ -1710,4 +1718,94 @@ html, body {
 
 #patchBanner.visible {
     transform: translateY(0);
+}
+
+/* ============================================================
+   Desktop: Einstellungen links (wie Mobil), Lernkarten rechts
+   ============================================================ */
+@media (min-width: 901px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .app-header {
+    flex: 0 0 auto;
+  }
+
+  main.container {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 12px 16px 16px;
+    display: grid;
+    grid-template-columns: 440px minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  main.container > .card.cfg {
+    margin: 0;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  /* Linke Spalte untereinander, wie auf dem Handy */
+  main.container > .card.cfg .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  #learnSection {
+    margin: 0;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #learnSection .section-title,
+  #learnSection #lessonStats,
+  #learnSection .card-controls,
+  #learnSection #rateBar {
+    flex: 0 0 auto;
+  }
+
+  #learnSection .learn-panels {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #learnSection #promptBox,
+  #learnSection.choice-active #promptBox {
+    flex: 0 0 25%;
+    height: auto;
+    min-height: 0;
+    max-height: 25%;
+    overflow: auto;
+  }
+
+  #learnSection .solution {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #learnSection #solBox,
+  #learnSection.choice-active #solBox {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: auto;
+  }
 }
